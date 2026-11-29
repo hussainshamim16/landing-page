@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>waatch — smart chronograph + waatch OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+    <link rel="shortcut icon" href="./public/fav.avif" type="image/x-icon">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { mist: '#eaeeee', silver: '#bcc4cb', navy: '#253038', tang: '#ff964b', ink: '#161d22' }, fontFamily: { display: ['Space Grotesk', 'sans-serif'], sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } }
+  </script>
+
+</head>
+
+<body>
+  <header class="fixed top-0 inset-x-0 z-50 bg-navy/90 backdrop-blur text-mist border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 h-[68px] flex items-center gap-5">
+      <button class="disp text-2xl font-bold" data-go="landing" data-sec="show" aria-label="waatch home">waat<span
+          class="text-tang">ch</span></button>
+      <nav class="hidden md:flex gap-6 text-sm font-medium ml-4" aria-label="Main">
+        <button data-go="landing" data-sec="show">3D Showcase</button><button data-go="landing" data-sec="saas">SaaS
+          App</button><button data-go="landing" data-sec="editions">Editions</button><button data-go="product">Product
+          Page</button>
+      </nav>
+      <div class="ml-auto flex items-center gap-2"><button id="cta" class="btn btn-t !py-2 !px-4 text-sm">Explore
+          Editions</button>
+        <button id="burger" class="md:hidden btn btn-o !p-2.5" aria-expanded="false" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <nav id="mnav" class="hidden flex-col gap-3 px-5 py-3 bg-navy border-t border-white/10 text-mist"
+      aria-label="Mobile">
+      <button class="text-left" data-go="landing" data-sec="show">3D Showcase</button><button class="text-left"
+        data-go="landing" data-sec="saas">SaaS App</button><button class="text-left" data-go="landing"
+        data-sec="editions">Editions</button><button class="text-left" data-go="product">Product Page</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ VIEW 1: LANDING ============ -->
+    <div id="v-landing">
+      <section id="show" class="dark relative h-screen min-h-[620px] bg-navy text-mist overflow-hidden">
+        <div id="fb1" class="hidden absolute inset-0 grid place-items-center p-10"></div>
+        <canvas id="cv1" class="w3d absolute inset-0" tabindex="0"
+          aria-label="Interactive 3D watch. Drag or use arrow keys to rotate."></canvas>
+        <div class="absolute inset-0 pointer-events-none"
+          style="background:radial-gradient(55% 55% at 50% 50%,transparent 40%,rgba(22,29,34,.55))"></div>
+        <div
+          class="relative z-10 h-full max-w-6xl mx-auto px-5 pt-24 pb-8 flex flex-col justify-between pointer-events-none">
+          <div>
+            <p class="mono text-xs tracking-widest uppercase text-silver">waatch · smart chronograph</p>
+            <h1 class="text-4xl sm:text-6xl font-bold leading-[.95] mt-2 max-w-xl">Time, taken apart and put back
+              better.</h1>
+            <div class="pointer-events-auto flex gap-2 mt-5" role="group" aria-label="Edition">
+              <button class="chip" data-ed="men" aria-pressed="true">Men’s 44mm</button><button class="chip"
+                data-ed="women" aria-pressed="false">Women’s 38mm</button>
+              <button id="exBtn" class="chip no-rm" aria-pressed="false">Explode</button>
+            </div>
+          </div>
+          <div class="max-w-md">
+            <p id="callout" class="disp text-2xl font-semibold" aria-live="polite">Assembled</p>
+            <div class="h-1 bg-white/15 rounded mt-3 overflow-hidden only-pin">
+              <div id="pbar" class="h-full bg-tang" style="width:0"></div>
+            </div>
+            <p class="text-sm text-silver mt-3">Drag to rotate · scroll to explode the layers</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="saas" class="py-24 bg-mist">
+        <div class="max-w-6xl mx-auto px-5">
+          <p class="mono text-sm uppercase tracking-widest text-navy/70" data-r>waatch Cloud &amp; Studio</p>
+          <h2 class="text-4xl sm:text-5xl font-bold mt-2 max-w-2xl" data-r>Your wrist, mirrored in the cloud.</h2>
+          <div class="grid md:grid-cols-2 gap-5 mt-10">
+            <div class="tile p-6" data-r>
+              <div class="flex justify-between text-sm text-silver"><span>Heart &amp; recovery · live</span><span
+                  class="mono">● synced 12 s ago</span></div>
+              <p class="mono text-6xl font-semibold mt-3"><span data-count="86">86</span><span
+                  class="text-xl text-silver"> /100 recovery</span></p>
+              <svg viewBox="0 0 300 80" class="w-full mt-3" role="img" aria-label="Heart rate trend">
+                <path id="spark" pathLength="1"
+                  d="M0 55 L25 50 50 58 75 36 100 44 125 20 150 38 175 28 200 46 225 24 250 34 275 16 300 26"
+                  fill="none" stroke="#ff964b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-dasharray="1" />
+              </svg>
+            </div>
+            <div class="tile p-6" data-r>
+              <div class="flex justify-between text-sm text-silver"><span>Battery forecast</span><span id="batNote"
+                  class="mono"></span></div>
+              <div id="batBars" class="flex items-end gap-1.5 h-32 mt-6" role="img"
+                aria-label="Projected battery by day"></div>
+              <p class="text-xs text-silver mt-2">Projected charge, next 14 days</p>
+            </div>
+            <div class="card p-6" data-r>
+              <h3 class="font-bold text-lg">Custom watch-face presets</h3>
+              <div class="flex flex-wrap gap-2 mt-3" id="presets" role="group" aria-label="Watch-face preset"></div>
+              <div id="presetFace" class="w-40 mx-auto mt-4"></div>
+            </div>
+            <div class="card p-6" data-r>
+              <h3 class="font-bold text-lg">Cloud backup</h3>
+              <dl class="grid grid-cols-3 gap-3 mt-4 text-center">
+                <div>
+                  <dd class="mono text-3xl font-semibold"><span data-count="248">248</span></dd>
+                  <dt class="text-xs">MB backed up</dt>
+                </div>
+                <div>
+                  <dd class="mono text-3xl font-semibold"><span data-count="3">3</span></dd>
+                  <dt class="text-xs">devices synced</dt>
+                </div>
+                <div>
+                  <dd class="mono text-3xl font-semibold">99.9%</dd>
+                  <dt class="text-xs">sync success</dt>
+                </div>
+              </dl>
+              <div class="h-2 rounded bg-navy/20 mt-5 overflow-hidden">
+                <div class="h-full bg-tang" style="width:94%"></div>
+              </div>
+              <p class="text-xs mt-2">Last backup 2 minutes ago · encrypted</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- <section id="slider" class="py-24 bg-silver">
+        <div class="max-w-6xl mx-auto px-5">
+          <div class="flex items-end justify-between gap-4">
+            <h2 class="text-4xl sm:text-5xl font-bold">Dial modes, angles &amp; screens.</h2>
+            <div class="flex gap-2"><button id="s1p" class="chip bg-mist" aria-label="Previous slide">←</button><button
+                id="s1n" class="chip bg-mist" aria-label="Next slide">→</button></div>
+          </div>
+          <div class="swiper mt-8" id="sw1">
+            <div class="swiper-wrapper" id="sw1w"></div>
+          </div>
+          <div class="pg" id="sw1pg"></div>
+        </div>
+      </section> -->
+
+      <section id="editions" class="pb-24 bg-mist">
+        <div class="max-w-6xl mx-auto px-5">
+          <h2 class="text-4xl sm:text-5xl font-bold" data-r>One system. Two editions.</h2>
+          <div class="grid md:grid-cols-2 gap-5 mt-10" id="edCards">
+            <article class="card p-6 grid lg:grid-cols-3 gap-4 items-center" data-r=""
+              style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+              <div class="bg-navy rounded-xl p-3">
+                <img src="./public/man-watches.webp" alt="men-wtc" width="128" height="118">
+              </div>
+              <div class="col-span-2">
+                <h3 class="text-2xl font-bold">Men’s 44mm</h3>
+                <p class="text-sm">Titanium / Slate</p>
+                <p class="mono text-xl font-semibold mt-2">$449.00</p>
+                <p class="text-xs mt-1">52 g · 14 days battery</p><button class="btn btn-n mt-3 !py-2" data-go="product"
+                  data-pick="men">View product →</button>
+              </div>
+            </article>
+            <article class="card p-6 grid lg:grid-cols-3 gap-4 items-center" data-r=""
+              style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+              <div class="bg-navy rounded-xl p-3">
+                <img src="./public/women-watches.webp" alt="women-wtc" width="128" height="118">
+              </div>
+              <div class="col-span-2">
+                <h3 class="text-2xl font-bold">Women’s 38mm</h3>
+                <p class="text-sm">Brushed steel / Mist</p>
+                <p class="mono text-xl font-semibold mt-2">$399.00</p>
+                <p class="text-xs mt-1">41 g · 10 days battery</p><button class="btn btn-n mt-3 !py-2" data-go="product"
+                  data-pick="women">View product →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="convert" class="py-24 bg-navy text-mist text-center">
+        <div class="max-w-2xl mx-auto px-5" data-r>
+          <h2 class="text-4xl sm:text-5xl font-bold">Reserve yours.</h2>
+          <p class="text-silver mt-3">Every waatch includes 12 months of waatch OS — cloud sync, Studio faces and
+            recovery insights.</p>
+          <div class="flex flex-wrap gap-3 justify-center mt-7"><button class="btn btn-t" data-go="product"
+              data-pick="men">Order Men’s 44mm</button><button class="btn btn-t" data-go="product"
+              data-pick="women">Order Women’s 38mm</button></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ VIEW 2: PRODUCT ============ -->
+    <div id="v-product" class="hidden pt-[68px]">
+      <div class="max-w-6xl mx-auto px-5 py-10">
+        <p class="text-sm text-navy/70"><button class="underline" data-go="landing" data-sec="editions">waatch</button>
+          / <span id="crumb"></span></p>
+        <div class="grid lg:grid-cols-2 gap-10 mt-4">
+          <div>
+            <div class="flex gap-2 mb-3" role="tablist"><button class="chip" data-tab="gal"
+                aria-pressed="true">Gallery</button><button class="chip" data-tab="p3d" aria-pressed="false">3D
+                view</button></div>
+            <div id="galBox">
+              <div class="swiper rounded-[14px] bg-navy" id="gal">
+                <div class="swiper-wrapper" id="galW">
+                  <img src="./public/man-watches.webp" alt="">
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <div class="flex gap-2 flex-wrap" id="thumbs"></div>
+                <div class="flex gap-2"><button id="gp" class="chip" aria-label="Previous">←</button><button id="gn"
+                    class="chip" aria-label="Next">→</button></div>
+              </div>
+            </div>
+            <div id="p3dBox" class="hidden h-[440px] rounded-[14px] bg-navy overflow-hidden"><canvas id="cv2"
+                class="w3d" tabindex="0" aria-label="Interactive 3D watch preview"></canvas></div>
+          </div>
+          <div>
+            <div class="flex gap-2" role="group" aria-label="Edition"><button class="chip" data-ed="men"
+                aria-pressed="true">Men’s 44mm</button><button class="chip" data-ed="women" aria-pressed="false">Women’s
+                38mm</button></div>
+            <h1 id="pTitle" class="text-4xl sm:text-5xl font-bold mt-4"></h1>
+            <p id="pSub" class="text-navy/80"></p>
+            <p class="mono text-3xl font-semibold mt-3" id="pPrice"></p>
+            <dl id="specs" class="mt-5 text-sm border-t border-navy/20"></dl>
+            <fieldset class="mt-5">
+              <legend class="font-semibold text-sm mb-2">Strap &amp; finish</legend>
+              <div class="flex flex-wrap gap-2" id="straps"></div>
+            </fieldset>
+            <div class="flex items-center gap-3 mt-5"><span class="font-semibold text-sm">Quantity</span><button
+                class="chip" id="qm" aria-label="Decrease quantity">−</button><span id="qv"
+                class="mono w-6 text-center"></span><button class="chip" id="qp"
+                aria-label="Increase quantity">+</button></div>
+            <section id="order" class="tile p-6 mt-6" aria-live="polite"></section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
