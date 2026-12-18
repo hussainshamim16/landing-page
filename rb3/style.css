@@ -111,7 +111,7 @@ body {
 .role-teacher:hover .hover-imgs,
 .role-artist:hover .hover-img2,
 .role-entrepreneur:hover .hover-img3 {
-    transform: translateY(-2%);
+    transform: translateY(-1%);
 }
 
 @media (max-width: 1890px) {
